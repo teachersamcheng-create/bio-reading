@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>山老師理化教室 | 生物閱讀情境強化</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --c-primary: #25AFB4;
+  --c-primary-dark: #1d8a8e;
+  --c-primary-light: #e0f5f6;
+  --c-physics: #133B63;
+  --c-bio: #8DBE3C;
+  --c-bio-dark: #6f9a26;
+  --c-bio-light: #f1f8e3;
+  --c-earth: #D98C2B;
+  --c-text: #333333;
+  --c-text-mid: #666;
+  --c-text-light: #999;
+  --c-bg: #FFFFFF;
+  --c-bg-soft: #F1F1F1;
+  --c-line: #E5E5E5;
+  --c-line-strong: #cdcdcd;
+  --c-success: #5cb85c;
+  --c-error: #e74c3c;
+  --c-warn: #f0ad4e;
+  --font-sans: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", sans-serif;
+  --font-serif: "Noto Serif TC", "PingFang TC", serif;
+  --font-mono: "Roboto", "Helvetica Neue", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--c-bg-soft); color: var(--c-text); }
+body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  min-height: 100vh;
+  padding: 20px 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 880px; margin: 0 auto; }
+
+.cover {
+  background: var(--c-bg);
+  border-radius: 16px;
+  padding: 36px 32px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  border-top: 4px solid var(--c-bio);
+}
+.cover-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--c-line);
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+}
+.cover-header .brand { font-weight: 700; font-size: 16px; color: var(--c-physics); }
+.cover-header .issue {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--c-bio-dark);
+  letter-spacing: 0.05em;
+  background: var(--c-bio-light);
+  padding: 6px 12px;
+  border-radius: 20px;
+}
+.cover h1 {
+  font-weight: 900;
+  font-size: clamp(34px, 6vw, 52px);
+  line-height: 1.1;
+  margin-bottom: 8px;
+  color: var(--c-physics);
+  letter-spacing: -0.01em;
+}
+.cover h1 .accent { color: var(--c-bio); }
+.cover .sub {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  color: var(--c-text-mid);
+  margin-bottom: 22px;
+  font-weight: 500;
+}
+.intro-banner {
+  background: linear-gradient(135deg, var(--c-bio) 0%, var(--c-bio-dark) 100%);
+  color: white;
+  border-radius: 12px;
+  padding: 18px 22px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.ib-icon {
+  width: 56px; height: 56px;
+  flex-shrink: 0;
+  background: rgba(255,255,255,0.18);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px;
+}
+.ib-text { font-size: 13px; line-height: 1.75; opacity: 0.95; }
+.ib-text strong { display: block; font-size: 15px; font-weight: 700; margin-bottom: 4px; opacity: 1; }
+.cover .lead { font-size: 15px; line-height: 1.95; margin-bottom: 28px; color: var(--c-text); }
+.cover .lead em { font-style: normal; font-weight: 700; color: var(--c-bio-dark); }
+
+.topics { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+.topic-card {
+  background: var(--c-bg);
+  border: 1.5px solid var(--c-line);
+  border-radius: 12px;
+  padding: 18px 20px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  position: relative;
+  text-align: left;
+  font-family: var(--font-sans);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.topic-card::before {
+  content: ""; position: absolute; top: 0; left: 0;
+  width: 4px; height: 100%;
+  background: var(--c-bio);
+  border-radius: 12px 0 0 12px;
+  transition: width 0.18s ease;
+}
+.topic-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+  border-color: var(--c-bio);
+}
+.topic-card:hover::before { width: 6px; }
+.tc-num {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 32px;
+  color: var(--c-bio);
+  letter-spacing: -0.04em;
+  flex-shrink: 0;
+  width: 50px;
+  text-align: center;
+}
+.tc-body { flex: 1; min-width: 0; }
+.tc-title { font-size: 17px; font-weight: 700; color: var(--c-text); margin-bottom: 4px; line-height: 1.4; }
+.tc-summary { font-size: 13px; color: var(--c-text-mid); line-height: 1.55; }
+.tc-stat {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--c-text-light);
+  flex-shrink: 0;
+  text-align: right;
+  font-weight: 500;
+}
+.tc-stat .pct {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--c-bio-dark);
+  display: block;
+}
+.tc-stat .pct.zero { color: var(--c-text-light); }
+.topic-card.completed::after {
+  content: "✓"; position: absolute;
+  top: 14px; right: 14px;
+  width: 22px; height: 22px;
+  background: var(--c-success);
+  color: white;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700;
+}
+.cover-footer {
+  border-top: 1px solid var(--c-line);
+  padding-top: 14px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--c-text-light);
+  letter-spacing: 0.05em;
+}
+.reset-link {
+  background: none; border: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--c-text-light);
+  cursor: pointer;
+  text-decoration: underline;
+}
+.reset-link:hover { color: var(--c-error); }
+
+.topic-page {
+  background: var(--c-bg);
+  border-radius: 16px;
+  padding: 28px 28px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  border-top: 4px solid var(--c-bio);
+}
+.topic-header {
+  display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1px solid var(--c-line);
+  padding-bottom: 14px; margin-bottom: 22px;
+}
+.back-btn {
+  background: none;
+  border: 1px solid var(--c-line-strong);
+  border-radius: 6px;
+  padding: 6px 14px;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--c-text-mid);
+  transition: all 0.15s;
+}
+.back-btn:hover { background: var(--c-bg-soft); border-color: var(--c-text-mid); color: var(--c-text); }
+.topic-header .label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--c-bio-dark);
+  letter-spacing: 0.15em;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+.topic-title {
+  font-size: clamp(24px, 4.5vw, 32px);
+  font-weight: 900;
+  color: var(--c-physics);
+  margin-bottom: 6px;
+  line-height: 1.25;
+}
+.topic-title .tnum {
+  font-family: var(--font-mono);
+  color: var(--c-bio);
+  margin-right: 10px;
+}
+.scene {
+  background: linear-gradient(180deg, var(--c-bio-light) 0%, #fafdf2 100%);
+  border-left: 4px solid var(--c-bio);
+  border-radius: 0 12px 12px 0;
+  padding: 20px 22px;
+  margin: 18px 0;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 2;
+  color: var(--c-text);
+  position: relative;
+  white-space: pre-wrap;
+}
+.scene::before {
+  content: "情境引言";
+  position: absolute;
+  top: -10px; left: 14px;
+  background: var(--c-bio);
+  color: white;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+.learn-points {
+  background: var(--c-bg-soft);
+  border-radius: 12px;
+  padding: 18px 22px;
+  margin: 18px 0 24px;
+}
+.lp-title {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 14px; font-weight: 700;
+  color: var(--c-physics);
+  margin-bottom: 10px;
+}
+.lp-title::before { content: "📌"; font-size: 18px; }
+.lp-list { list-style: none; padding: 0; counter-reset: lp-counter; }
+.lp-list li {
+  font-size: 14px; line-height: 1.8;
+  color: var(--c-text);
+  padding-left: 28px;
+  position: relative;
+  margin-bottom: 4px;
+}
+.lp-list li::before {
+  content: counter(lp-counter);
+  counter-increment: lp-counter;
+  position: absolute;
+  left: 0; top: 5px;
+  width: 20px; height: 20px;
+  background: var(--c-bio);
+  color: white;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono);
+}
+
+.progress-track { display: flex; gap: 3px; margin-bottom: 22px; }
+.progress-cell {
+  flex: 1;
+  height: 5px;
+  background: var(--c-line);
+  border-radius: 2px;
+  transition: background 0.2s;
+}
+.progress-cell.done { background: var(--c-bio); }
+.progress-cell.current { background: var(--c-bio-dark); }
+
+.question-block { margin-top: 8px; }
+.question-meta {
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  margin-bottom: 10px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.qm-num {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--c-bio-dark);
+  font-size: 13px;
+}
+.tag {
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-weight: 500;
+  background: var(--c-bg-soft);
+  color: var(--c-text-mid);
+  font-size: 11px;
+}
+.tag.cross {
+  background: #e3eaf3;
+  color: var(--c-physics);
+  font-weight: 700;
+}
+.tag.cross::before { content: "★ "; }
+.question-stem {
+  font-size: 16px;
+  line-height: 1.85;
+  margin-bottom: 16px;
+  color: var(--c-text);
+  white-space: pre-wrap;
+}
+.options { display: flex; flex-direction: column; gap: 10px; }
+.option {
+  display: flex;
+  gap: 14px;
+  padding: 13px 16px;
+  border: 1.5px solid var(--c-line);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  background: var(--c-bg);
+  align-items: flex-start;
+  text-align: left;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--c-text);
+}
+.option:hover:not(:disabled) {
+  border-color: var(--c-bio);
+  background: var(--c-bio-light);
+}
+.option .opt-letter {
+  font-weight: 900;
+  font-size: 15px;
+  flex-shrink: 0;
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--c-bg-soft);
+  display: inline-flex;
+  align-items: center; justify-content: center;
+  color: var(--c-text-mid);
+  transition: all 0.15s;
+}
+.option:hover:not(:disabled) .opt-letter { background: var(--c-bio); color: white; }
+.option.correct { background: #effaee; border-color: var(--c-success); }
+.option.correct .opt-letter { background: var(--c-success); color: white; }
+.option.wrong { background: #fdecea; border-color: var(--c-error); }
+.option.wrong .opt-letter { background: var(--c-error); color: white; }
+.option:disabled { cursor: default; }
+.option:disabled:hover { transform: none; background: inherit; }
+.explain {
+  margin-top: 16px;
+  padding: 16px 18px;
+  background: var(--c-bg-soft);
+  border-radius: 10px;
+  border-left: 4px solid var(--c-bio);
+}
+.explain.right { border-left-color: var(--c-success); }
+.explain.wrong { border-left-color: var(--c-error); }
+.explain .ex-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  color: var(--c-text-light);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+.explain .ex-verdict { font-size: 17px; font-weight: 900; margin-bottom: 8px; }
+.explain.right .ex-verdict { color: var(--c-success); }
+.explain.wrong .ex-verdict { color: var(--c-error); }
+.explain .ex-text { font-size: 14px; line-height: 1.85; color: var(--c-text); white-space: pre-wrap; }
+.q-footer {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--c-line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.q-status { font-size: 13px; color: var(--c-text-light); font-weight: 500; }
+.q-status.right { color: var(--c-success); font-weight: 700; }
+.q-status.wrong { color: var(--c-error); font-weight: 700; }
+.btn-primary {
+  background: var(--c-bio);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 11px 24px;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  transition: all 0.15s;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--c-bio-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(141,190,60,0.35);
+}
+.btn-primary:disabled { background: var(--c-line); color: var(--c-text-light); cursor: not-allowed; }
+
+.finish-card {
+  text-align: center;
+  padding: 32px 24px;
+  background: linear-gradient(135deg, var(--c-bio-light) 0%, #fafdf2 100%);
+  border-radius: 14px;
+  margin: 20px 0;
+}
+.finish-card .fc-emoji { font-size: 48px; margin-bottom: 8px; }
+.finish-card .fc-title { font-size: 24px; font-weight: 900; color: var(--c-physics); margin-bottom: 6px; }
+.finish-card .fc-score {
+  font-family: var(--font-mono);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--c-bio-dark);
+  margin: 12px 0 6px;
+}
+.finish-card .fc-score .total { font-size: 20px; color: var(--c-text-light); }
+.finish-card .fc-msg { font-size: 14px; color: var(--c-text-mid); line-height: 1.7; margin-top: 8px; }
+.finish-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-secondary {
+  background: var(--c-bg);
+  color: var(--c-text);
+  border: 1.5px solid var(--c-line-strong);
+  border-radius: 10px;
+  padding: 11px 20px;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  flex: 1;
+  min-width: 140px;
+  transition: all 0.15s;
+}
+.btn-secondary:hover { background: var(--c-bio); color: white; border-color: var(--c-bio); }
+
+.revisit-scene { margin: 16px 0 20px; }
+.rs-toggle {
+  background: var(--c-bg);
+  border: 1.5px solid var(--c-line);
+  border-radius: 10px;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--c-text-mid);
+  width: 100%;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.15s;
+}
+.rs-toggle:hover { border-color: var(--c-bio); color: var(--c-text); }
+.rs-toggle .rs-arrow { font-size: 11px; transition: transform 0.2s; }
+.rs-toggle.open .rs-arrow { transform: rotate(180deg); }
+.rs-content { display: none; margin-top: 12px; }
+.rs-content.open { display: block; }
+
+.review-section { margin-top: 24px; }
+.review-section h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--c-physics);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.review-item {
+  background: var(--c-bg);
+  border: 1px solid var(--c-line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+}
+.review-item .ri-label {
+  font-size: 12px;
+  color: var(--c-error);
+  font-weight: 700;
+  margin-bottom: 6px;
+  font-family: var(--font-mono);
+}
+.review-item .ri-stem {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--c-text);
+  margin-bottom: 8px;
+  white-space: pre-wrap;
+}
+.review-item .ri-answers {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--c-text-mid);
+  background: var(--c-bg-soft);
+  padding: 8px 10px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+.review-item .ri-answers .my { color: var(--c-error); font-weight: 700; }
+.review-item .ri-answers .right { color: var(--c-success); font-weight: 700; }
+.review-item .ri-ex {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--c-text);
+  padding-top: 8px;
+  border-top: 1px dashed var(--c-line);
+  white-space: pre-wrap;
+}
+
+@media (max-width: 600px) {
+  .topic-card { flex-wrap: wrap; }
+  .tc-num { width: auto; font-size: 26px; }
+  .tc-stat { width: 100%; text-align: left; padding-top: 8px; border-top: 1px dashed var(--c-line); margin-top: 4px; }
+  .cover { padding: 28px 20px; }
+  .topic-page { padding: 22px 18px; }
+  .scene { padding: 18px 16px; font-size: 15px; line-height: 1.9; }
+  .intro-banner { gap: 14px; padding: 16px 18px; }
+  .ib-icon { width: 48px; height: 48px; font-size: 24px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script>
+/* ===================== 內容資料 ===================== */
+const TOPICS = [
+  {
+    id: "topic1",
+    title: "愛玉隱含的學問",
+    summary: "愛玉小蜂、節肢動物分類、共生關係",
+    scene: `台灣愛玉仰賴愛玉小蜂（Wiebesia pumilae）鑽入果實捨命授粉，愛玉則提供了愛玉小蜂幼蟲極佳的發育空間。
+
+搓洗愛玉籽時，由於其表皮富含「果膠」，當果膠遇上含有微量礦物質的水，便會發生交聯凝結進而將水分鎖住，變身炎炎夏日中老少咸宜的愛玉凍！`,
+    points: [
+      "學名：學名的組成、學名書寫法則",
+      "生物的分類：節肢動物門的特色與幾大分類依據",
+      "生物的交互作用:競爭、捕食、三大共生模式（互利、片利、寄生）"
+    ],
+    questions: [
+      {
+        id: "q1-1", cross: false,
+        stem: "關於愛玉小蜂的學名 Wiebesia pumilae，下列敘述何者錯誤？",
+        opts: [
+          "前者為名詞，後者多為形容詞",
+          "若有一種學名為 Iris pumilae 的生物，其與愛玉小蜂的親緣關係必定比愛玉小蜂和蜜蜂（Apis cerana）更近",
+          "學名的第一個字母必須大寫",
+          "此種命名法稱為「二名法」，有兩種書寫方式"
+        ],
+        ans: 1,
+        ex: "不能單以「種小名」推論親緣關係。學名由「屬名 + 種小名」組成（二名法），只有「屬名」相同才能初步判斷較近的親緣關係。Wiebesia 與 Iris 屬名不同，種小名相同只是巧合，不代表親緣較近。"
+      },
+      {
+        id: "q1-2", cross: false,
+        stem: "蜘蛛（8 隻腳）、愛玉小蜂（6 隻腳）和螃蟹（10 隻腳）都屬於節肢動物門。請問生物學家主要是根據下列哪一項特徵，將牠們分類到不同的「綱」？",
+        opts: ["步足的對數", "觸角的長短", "體型的大小", "棲息的環境"],
+        ans: 0,
+        ex: "節肢動物門底下，主要以「步足數量」區分：昆蟲綱（3 對步足，如愛玉小蜂）、蛛形綱（4 對步足，如蜘蛛）、甲殼綱（通常 5 對步足，如螃蟹）。"
+      },
+      {
+        id: "q1-3", cross: false,
+        stem: "愛玉小蜂與台灣愛玉的生物互動屬於何種關係？",
+        opts: ["互利共生", "片利共生", "寄生", "競爭"],
+        ans: 0,
+        ex: "雙方皆得利就是「互利共生」：愛玉小蜂為愛玉授粉，得到果實作為幼蟲發育的場所；愛玉則完成授粉繁衍後代，雙方都受益。"
+      },
+      {
+        id: "q1-4", cross: true,
+        stem: "洗愛玉時必須使用含有鈣、鎂離子的水才能使果膠成功結凍。試問下列何種水最不適合用來洗愛玉？",
+        opts: [
+          "煮沸放涼的自來水",
+          "含有礦物質的瓶裝礦泉水",
+          "實驗室製造的純水",
+          "乾淨的山泉水"
+        ],
+        ans: 2,
+        ex: "純水濾掉了所有的礦物質（因此缺乏鈣、鎂離子），屬於單一分子的「純物質」，缺乏讓果膠結凍的離子橋樑。其他選項都屬於「混合物」，含有結凍所需的離子。"
+      },
+      {
+        id: "q1-5", cross: true,
+        stem: "關於「愛玉凍」在理化上的物質分類與特性，下列敘述何者正確？",
+        opts: [
+          "愛玉凍呈現均勻透明的狀態，因此屬於純物質",
+          "洗愛玉適合用的水屬於混合物",
+          "愛玉凍由水、果膠與微量礦物質組成，無固定的熔點與沸點，屬於純物質",
+          "愛玉凍因為是天然愛玉子洗出來的，屬於天然純物質"
+        ],
+        ans: 1,
+        ex: "洗愛玉的水需帶有微量礦物質（鈣、鎂離子），含有多種成分，為混合物。愛玉凍由水、果膠、礦物質組成，也是混合物，沒有固定的熔點與沸點。「天然」與否與「純物質、混合物」的分類無關。"
+      }
+    ]
+  },
+  {
+    id: "topic2",
+    title: "此肉非彼肉，植物肉到底是誰的肉？",
+    summary: "植物蛋白、消化、過敏、植物分類、基改",
+    scene: `植物肉是提取黃豆、豌豆或小麥等植物的蛋白質，混合其他營養物質，藉由特殊的「擠壓填充」技術，成功模擬動物性肉類的口感。
+
+此三類來源中，「豌豆蛋白」尤其受到追捧。主因比起黃豆與小麥（含有麩質），豌豆具有「低致敏性」的優點，讓人更安心大口啖「肉」！`,
+    points: [
+      "養分與消化：食物的消化、六大營養素、營養標示分析",
+      "免疫：過敏",
+      "植物的分類：植物分類的依據、動物與植物的差異",
+      "生物技術：基因轉殖、基改食品、基改作物"
+    ],
+    questions: [
+      {
+        id: "q2-1", cross: false,
+        stem: `某植物肉營養標示如下：
+
+每份含量（145 大卡）
+・蛋白質  18 g
+・脂肪    7 g
+・碳水化合物 12 g
+・膳食纖維 3 g
+・鈉 280 mg
+・維生素 B12 0.5 µg
+
+下列敘述何者錯誤？`,
+        opts: [
+          "每份約可提供 145 大卡的熱量",
+          "鈉屬於礦物質的一種",
+          "膳食纖維有幫助腸胃蠕動的功能",
+          "維生素 B12 可提供熱量"
+        ],
+        ans: 3,
+        ex: "六大營養素中，能提供熱量的只有「蛋白質、脂肪、碳水化合物」三大產能營養素。維生素與礦物質為「微量營養素」，不提供熱量但是維持生理機能所必需。"
+      },
+      {
+        id: "q2-2", cross: false,
+        stem: "吃下植物肉漢堡後，人體消化道中「最早」開始初步分解這些植物蛋白的器官是哪一個？",
+        opts: ["小腸", "胃", "口腔", "食道"],
+        ans: 1,
+        ex: "蛋白質的消化從「胃」開始：胃液中的胃蛋白酶在酸性環境下將蛋白質初步分解為較小的多肽。口腔主要消化澱粉（唾液澱粉酶），小腸則接續分解蛋白質為胺基酸吸收。食道只是運輸通道，沒有消化功能。"
+      },
+      {
+        id: "q2-3", cross: false,
+        stem: "有人吃到小麥麩質時會產生嚴重的過敏反應。「過敏反應」的本質是什麼？",
+        opts: [
+          "麩質在代謝過程中產生毒素",
+          "細菌感染導致的免疫反應",
+          "免疫系統對無害物質過度防禦",
+          "消化不易所導致的脹氣"
+        ],
+        ans: 2,
+        ex: "過敏的本質是「免疫系統對無害物質產生過度反應」。麩質、花粉、塵蟎、特定食物對大多數人無害，但在過敏者體內會被免疫系統誤認為敵人，引發劇烈的排斥與發炎反應。"
+      },
+      {
+        id: "q2-4", cross: false,
+        stem: "黃豆與豌豆為網狀脈，小麥則為平行脈。關於此三種植物的敘述何者正確？",
+        opts: [
+          "沒有細胞壁",
+          "黃豆與豌豆的莖維管束呈環狀排列",
+          "三者都為裸子植物",
+          "植物蛋白質不是由胺基酸組成"
+        ],
+        ans: 1,
+        ex: "網狀脈是雙子葉植物的特徵，莖中維管束呈「環狀排列」（如黃豆、豌豆）；平行脈是單子葉植物（如小麥），莖中維管束呈「散生」分布。三者皆為被子植物（有真正的果實）；植物有細胞壁；蛋白質皆由胺基酸組成。"
+      },
+      {
+        id: "q2-5", cross: false,
+        stem: "關於植物肉所涉及的技術，以下何者正確？",
+        opts: [
+          "植物肉是藉由將豬的基因轉殖到植物體後所製作而成的",
+          "植物蛋白的取得只需打破細胞膜",
+          "若植物肉蛋白來源為基改作物則為基改食品",
+          "植物肉是一種組織培養"
+        ],
+        ans: 2,
+        ex: "食品的主要原料若是透過基因轉殖技術產生的作物（如基改黃豆），所製成的食品就屬於「基改食品」。植物肉本身是分離植物蛋白並加工塑形，未必涉及基改；植物有細胞壁，取蛋白需破壞細胞壁；組織培養是另一種技術，與植物肉製造原理不同。"
+      },
+      {
+        id: "q2-6", cross: true,
+        stem: "某公司研發出全新的「豌豆魚排」，宣稱生產過程中更能大幅減緩全球暖化。且經高溫煎烤後，能散發出宛若真肉般的迷人氣味。下列敘述何者正確？",
+        opts: [
+          "煎烤後散發出氣味與變色，是發生了物理變化",
+          "牛隻養殖會加速全球暖化，是因為牛隻會排放大量的臭氧",
+          "植物肉的主要成分「蛋白質」，是由胺基酸組成的大分子天然聚合物",
+          "製造植物肉所需的「豌豆蛋白粉」，具有固定的熔點與沸點，屬於純物質"
+        ],
+        ans: 2,
+        ex: "蛋白質是由多個小分子胺基酸聚合而成的「天然聚合物」（巨分子）。煎烤過程中產生新物質（焦糖化、梅納反應）屬化學變化；牛隻排放的是「甲烷」溫室氣體，不是臭氧；豌豆蛋白粉成分複雜，是混合物。"
+      }
+    ]
+  },
+  {
+    id: "topic3",
+    title: "禍從口出，病從口入：寶林茶館的粿條怎麼了？",
+    summary: "細胞能量代謝、粒線體、原核生物、細菌特性",
+    scene: `2024 年 3 月時發生的寶林茶館食物中毒事件震驚全台，餐館的粿條未妥善保存，導致唐菖蒲伯克氏菌於常溫環境中大量增殖。
+
+壞就壞在此株細菌會產生「邦克列酸」，此毒素能直接攻擊人體細胞，導致細胞無法產生能量，最終引發多重器官衰竭致死。`,
+    points: [
+      "細胞的能量代謝：呼吸作用的機制",
+      "細菌的分類與特徵：原核生物界的特性"
+    ],
+    questions: [
+      {
+        id: "q3-1", cross: false,
+        stem: "邦克列酸主要癱瘓了細胞的何種胞器，導致細胞「斷電」？",
+        opts: ["葉綠體", "細胞核", "粒線體", "細胞膜"],
+        ans: 2,
+        ex: "粒線體是細胞「製造能量」的胞器（俗稱細胞的發電廠），透過呼吸作用產生 ATP 供細胞活動使用。粒線體被破壞，細胞就無法獲得能量而衰竭死亡。"
+      },
+      {
+        id: "q3-2", cross: false,
+        stem: "承上題，針對此胞器的敘述何者錯誤？",
+        opts: ["進行呼吸作用", "能製造氧氣", "越耗能的細胞中數量越多", "利用血糖產能"],
+        ans: 1,
+        ex: "粒線體進行呼吸作用——「消耗」氧氣產生能量與二氧化碳，並非「製造」氧氣（製造氧氣是植物葉綠體的工作）。心肌、肝細胞等耗能高的細胞中，粒線體數量特別多。"
+      },
+      {
+        id: "q3-3", cross: false,
+        stem: "關於「唐菖蒲伯克氏菌」在生物分類上所屬界別，下列敘述何者正確？",
+        opts: ["有細胞核", "沒有細胞壁", "以多細胞生物為大宗", "有遺傳物質"],
+        ans: 3,
+        ex: "細菌屬於「原核生物界」，特徵：沒有細胞核（DNA 散在細胞質中）、有細胞壁、多為單細胞、有遺傳物質（所有生物都有 DNA）。"
+      },
+      {
+        id: "q3-4", cross: true,
+        stem: "產生邦克列酸的「唐菖蒲伯克氏菌」最喜歡在溫度 22°C–33°C、酸鹼中性的環境下大量繁殖並分泌毒素。要減少食物中毒的風險，以下何種保存方式最符合破壞其生長條件的原理？",
+        opts: [
+          "加入大量純水稀釋並密封",
+          "置於陽光下殺菌",
+          "添加適量的食用醋，並冷藏於 4°C 的冰箱中",
+          "放入 30°C 保溫箱"
+        ],
+        ans: 2,
+        ex: "雙管齊下的策略：低溫（4°C）大幅減緩細菌繁殖速率，加上食用醋降低 pH 值（變酸），同時破壞細菌喜歡的「中性 pH」與「適宜溫度」條件。陽光殺菌效果有限；30°C 反而是它的最佳生長溫度。"
+      },
+      {
+        id: "q3-5", cross: true,
+        stem: "邦克列酸會使粒線體罷工，使人體細胞無法獲得能量。以「能量轉換」角度來看，粒線體進行「呼吸作用」的過程，主要是將食物中的何種能量，轉換成細胞可用的能量？",
+        opts: ["光能", "熱能", "動能", "化學能"],
+        ans: 3,
+        ex: "食物（如葡萄糖）中所蘊含的能量稱為「化學能」（儲存在化學鍵中）。呼吸作用就是把食物分子中的化學能釋放出來，轉換成 ATP 的化學能供細胞使用，過程中也會散失部分熱能。"
+      }
+    ]
+  },
+  {
+    id: "topic4",
+    title: "藕斷絲連，難捨難分",
+    summary: "植物的器官、維管束（木質部與韌皮部）",
+    scene: `「藕斷絲連」常用來形容感情剪不斷，理還亂。
+
+而實際上在植物學中，我們吃的「蓮藕」其實是植物的地下莖。折斷後肉眼可見所拉出的長長細絲，則是由於植物水分運輸構造中，一部份細胞其細胞壁相連而產生。`,
+    points: [
+      "植物的器官分類：營養器官（根、莖、葉）與生殖器官的判斷",
+      "植物體內物質的運輸：維管束（木質部與韌皮部）的構造與功能"
+    ],
+    questions: [
+      {
+        id: "q4-1", cross: false,
+        stem: "蓮藕折斷後拉出的「細絲」，主要是植物體內的哪一種構造？",
+        opts: ["韌皮部", "木質部", "葉肉細胞", "表皮組織"],
+        ans: 1,
+        ex: "木質部負責由根部向上運送「水分」，其細胞壁特別堅韌且相連成管狀。蓮藕折斷時拉出的細絲就是木質部相連的細胞壁。韌皮部則負責運送光合作用產生的養分（醣類），方向由葉部往下。"
+      },
+      {
+        id: "q4-2", cross: false,
+        stem: "種植切下的蓮藕，為何種生殖方式？",
+        opts: ["斷裂生殖", "營養器官繁殖", "組織培養", "出芽生殖"],
+        ans: 1,
+        ex: "蓮藕是植物的「地下莖」（營養器官），用切下的蓮藕種植長出新植株，屬於「營養器官繁殖」（無性生殖的一種）。其他例子：馬鈴薯（地下莖）、大蒜（鱗莖）、地瓜（塊根）。"
+      },
+      {
+        id: "q4-3", cross: true,
+        stem: "藕絲主要成分為纖維素。下列關於纖維素敘述何者正確？",
+        opts: [
+          "人體消化道可以分泌酵素將其完全分解並吸收",
+          "為植物細胞膜主要成分",
+          "屬於小分子化合物",
+          "由葡萄糖組成"
+        ],
+        ans: 3,
+        ex: "纖維素是植物「細胞壁」的主要成分（不是細胞膜），由許多葡萄糖分子聚合而成的「天然聚合物」（大分子）。人體無法分解吸收，所以歸類為「膳食纖維」，能促進腸道蠕動。"
+      }
+    ]
+  },
+  {
+    id: "topic5",
+    title: "人類性別跟 SRY 基因有什麼關係？",
+    summary: "染色體、性別決定機制、酵素特性",
+    scene: `人類性別是由受精時男性精子攜帶的性染色體 Y 決定，染色體 Y 上帶有一段「SRY 基因」（Sex-determining Region Y）。
+
+此基因會啟動一系列的發育機制，促使睪丸發育及雄性荷爾蒙的分泌，進而決定了男性的生理特徵。`,
+    points: [
+      "遺傳：染色體、DNA 與基因的關係",
+      "人類的性別遺傳：性染色體遺傳機制與生男生女機率",
+      "不同的性別決定機制：染色體決定 vs 溫度決定"
+    ],
+    questions: [
+      {
+        id: "q5-1", cross: false,
+        stem: "關於「基因、DNA、染色體」三者關係的敘述，下列何者正確？",
+        opts: [
+          "染色體是由 DNA 與脂質所組成",
+          "一個 DNA 分子上僅含有一個基因",
+          "基因是 DNA 上控制特定性狀的片段",
+          "染色體僅存在生殖細胞中"
+        ],
+        ans: 2,
+        ex: "可以這樣理解：染色體像一本書、DNA 是書中的長字串、基因是字串上有意義的「段落」（控制某性狀的片段）。染色體由 DNA + 蛋白質組成（不是脂質）；一個 DNA 分子上有許多基因；體細胞與生殖細胞都有染色體。"
+      },
+      {
+        id: "q5-2", cross: false,
+        stem: "關於人類的性別遺傳，下列敘述何者正確？",
+        opts: [
+          "女方所產生的正常卵子必帶有 X 染色體",
+          "男生的 X 染色體可能來自父親或母親",
+          "一對夫妻已生下三個女兒，則第四胎生男的機率會大於 50%",
+          "男方所產生的正常精子必帶有 Y 染色體"
+        ],
+        ans: 0,
+        ex: "女性性染色體為 XX，減數分裂產生的卵子一定帶有 X。男生（XY）的 X 必來自母親、Y 必來自父親；每一胎生男生女機率皆獨立為 50%（前面生幾個與下一胎無關）；男方精子可能帶 X 或 Y。"
+      },
+      {
+        id: "q5-3", cross: true,
+        stem: `許多爬蟲類（如海龜、鱷魚）的基因密碼裡，其實沒有性染色體的概念。牠們會受「沙灘或巢穴的環境溫度」決定胚胎要開啟雄性還是雌性的發育路徑（TSD，溫度決定性別）。其中海龜在較高溫時孵出雌性，較低溫時孵出雄性。
+
+海龜胚胎內有一種「芳香環酶」，當溫度達 30°C 左右時，這種酶的「活性會大增」，能將胚胎內的雄性激素轉化為雌性激素。關於這個機制的敘述，何者正確？`,
+        opts: [
+          "酶的主要成分是脂質，能直接穿越細胞膜",
+          "酶的活性會隨著溫度升高而一直變大",
+          "酶的催化反應具有「專一性」，且其活性會受環境溫度的影響",
+          "陽光普照時的白天，因沙灘溫度較低而增加雄龜孵出的機率"
+        ],
+        ans: 2,
+        ex: "酵素（酶）的主要成分為「蛋白質」，具有專一性（一種酵素只催化特定反應）。每種酵素都有最適溫度，超過最適溫度後活性反而下降（蛋白質變性）。陽光普照的白天沙灘溫度因比熱小而較高，反而增加雌龜孵出機率。"
+      }
+    ]
+  }
+];
+
+/* ===================== 狀態 ===================== */
+const STORAGE_KEY = 'shansci_bio_reading';
+let state = {
+  currentTopic: null,
+  currentQIdx: 0,
+  currentAnswers: {},
+  showingExplanation: false,
+  results: {},
+  sceneCollapsed: false
+};
+
+async function loadState() {
+  try {
+    const r = await window.storage.get(STORAGE_KEY);
+    if (r && r.value) {
+      const saved = JSON.parse(r.value);
+      if (saved.results) state.results = saved.results;
+    }
+  } catch(e) {}
+}
+async function saveState() {
+  try {
+    await window.storage.set(STORAGE_KEY, JSON.stringify({ results: state.results }));
+  } catch(e) { console.error(e); }
+}
+
+/* ===================== 渲染 ===================== */
+const app = document.getElementById('app');
+
+function escapeHtml(s) {
+  if (typeof s !== 'string') return s;
+  return s.replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+}
+
+function renderCover() {
+  let topicsHtml = '';
+  TOPICS.forEach((t, idx) => {
+    const r = state.results[t.id];
+    const done = r && r.completed;
+    const answeredCount = r ? Object.keys(r.answers || {}).length : 0;
+    const totalQ = t.questions.length;
+
+    let statHtml;
+    if (done) {
+      let correct = 0;
+      t.questions.forEach(q => {
+        if (r.answers[q.id] === q.ans) correct++;
+      });
+      const pct = Math.round(correct / totalQ * 100);
+      statHtml = `<span class="pct">${correct}<span style="color:var(--c-text-light);font-size:14px;">/${totalQ}</span></span><span>已完成 · ${pct}%</span>`;
+    } else if (answeredCount > 0) {
+      statHtml = `<span class="pct">${answeredCount}<span style="color:var(--c-text-light);font-size:14px;">/${totalQ}</span></span><span>進行中</span>`;
+    } else {
+      statHtml = `<span class="pct zero">${totalQ}</span><span>題 · 未開始</span>`;
+    }
+
+    topicsHtml += `
+      <button class="topic-card ${done?'completed':''}" onclick="enterTopic('${t.id}')">
+        <div class="tc-num">0${idx+1}</div>
+        <div class="tc-body">
+          <div class="tc-title">${escapeHtml(t.title)}</div>
+          <div class="tc-summary">${escapeHtml(t.summary)}</div>
+        </div>
+        <div class="tc-stat">${statHtml}</div>
+      </button>
+    `;
+  });
+
+  app.innerHTML = `
+    <div class="cover">
+      <div class="cover-header">
+        <div class="brand">山老師理化教室</div>
+        <div class="issue">BIOLOGY · 生物</div>
+      </div>
+      <h1>閱讀情境<br><span class="accent">強化練習</span></h1>
+      <div class="sub">Reading Comprehension · Biology · 會考素養題訓練</div>
+
+      <div class="intro-banner">
+        <div class="ib-icon">📖</div>
+        <div class="ib-text">
+          <strong>用閱讀理解破解會考素養題</strong>
+          每個情境配 3-6 題練習，邊讀邊答、立即看詳解。標示 ★ 為跨理化的整合題。
+        </div>
+      </div>
+
+      <div class="lead">
+        會考越來越偏重「<em>閱讀情境</em>」與「<em>跨科整合</em>」。<br>
+        本次精選 5 個生活科普情境，從愛玉、植物肉到寶林茶館事件，搭配核心觀念與跨科應用題，幫你在會考前累積閱讀肌肉。進度自動保存，可分次完成。
+      </div>
+
+      <div class="topics">${topicsHtml}</div>
+
+      <div class="cover-footer">
+        <span>以科學的方法，讓學習更清晰、更有效</span>
+        <button class="reset-link" onclick="resetAll()">重置所有紀錄</button>
+      </div>
+    </div>
+  `;
+}
+
+function enterTopic(topicId) {
+  state.currentTopic = topicId;
+  const r = state.results[topicId];
+  state.currentAnswers = r ? { ...r.answers } : {};
+
+  const topic = TOPICS.find(t => t.id === topicId);
+  state.currentQIdx = 0;
+  let foundUnanswered = false;
+  for (let i = 0; i < topic.questions.length; i++) {
+    if (!(topic.questions[i].id in state.currentAnswers)) {
+      state.currentQIdx = i;
+      foundUnanswered = true;
+      break;
+    }
+  }
+  if (!foundUnanswered) {
+    if (r && r.completed) {
+      renderFinish(topicId);
+      return;
+    } else {
+      state.currentQIdx = topic.questions.length - 1;
+      state.showingExplanation = true;
+    }
+  } else {
+    state.showingExplanation = false;
+  }
+  state.sceneCollapsed = false;
+  renderTopic();
+}
+
+function renderTopic() {
+  const topic = TOPICS.find(t => t.id === state.currentTopic);
+  if (state.currentQIdx >= topic.questions.length) {
+    renderFinish(state.currentTopic);
+    return;
+  }
+  const q = topic.questions[state.currentQIdx];
+  const answered = q.id in state.currentAnswers;
+  const myAns = state.currentAnswers[q.id];
+  const isShowingEx = state.showingExplanation && answered;
+
+  const idx = TOPICS.findIndex(t => t.id === state.currentTopic);
+
+  let progressHtml = '';
+  for (let i = 0; i < topic.questions.length; i++) {
+    let cls = '';
+    if (topic.questions[i].id in state.currentAnswers) cls = 'done';
+    if (i === state.currentQIdx) cls += ' current';
+    progressHtml += `<div class="progress-cell ${cls}"></div>`;
+  }
+
+  let topHtml;
+  if (state.currentQIdx === 0) {
+    topHtml = `
+      <div class="scene">${escapeHtml(topic.scene)}</div>
+      <div class="learn-points">
+        <div class="lp-title">學習重點</div>
+        <ol class="lp-list">
+          ${topic.points.map(p => `<li>${escapeHtml(p)}</li>`).join('')}
+        </ol>
+      </div>
+    `;
+  } else {
+    topHtml = `
+      <div class="revisit-scene">
+        <button class="rs-toggle ${state.sceneCollapsed ? 'open' : ''}" onclick="toggleScene()">
+          <span>📖 重看情境引言與學習重點</span>
+          <span class="rs-arrow">▼</span>
+        </button>
+        <div class="rs-content ${state.sceneCollapsed ? 'open' : ''}">
+          <div class="scene">${escapeHtml(topic.scene)}</div>
+          <div class="learn-points">
+            <div class="lp-title">學習重點</div>
+            <ol class="lp-list">
+              ${topic.points.map(p => `<li>${escapeHtml(p)}</li>`).join('')}
+            </ol>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  let optsHtml = '';
+  q.opts.forEach((opt, i) => {
+    let cls = '';
+    if (isShowingEx) {
+      if (i === q.ans) cls = 'correct';
+      else if (i === myAns) cls = 'wrong';
+    }
+    optsHtml += `<button class="option ${cls}" ${isShowingEx ? 'disabled' : ''} onclick="selectOption(${i})">
+      <span class="opt-letter">${String.fromCharCode(65+i)}</span>
+      <span>${escapeHtml(opt)}</span>
+    </button>`;
+  });
+
+  let explainHtml = '';
+  if (isShowingEx) {
+    const isRight = myAns === q.ans;
+    explainHtml = `
+      <div class="explain ${isRight ? 'right' : 'wrong'}">
+        <div class="ex-label">ANSWER · EXPLANATION</div>
+        <div class="ex-verdict">${isRight ? '✓ 答對了' : `✗ 答錯了（正解：${String.fromCharCode(65+q.ans)}）`}</div>
+        <div class="ex-text">${escapeHtml(q.ex)}</div>
+      </div>
+    `;
+  }
+
+  const isLast = state.currentQIdx === topic.questions.length - 1;
+  let btnHtml;
+  if (!answered) {
+    btnHtml = `<button class="btn-primary" disabled>請點選一個答案</button>`;
+  } else {
+    btnHtml = `<button class="btn-primary" onclick="${isLast ? 'finishTopic()' : 'nextQuestion()'}">${isLast ? '完成本主題 →' : '下一題 →'}</button>`;
+  }
+
+  app.innerHTML = `
+    <div class="topic-page">
+      <div class="topic-header">
+        <button class="back-btn" onclick="backToCover()">← 返回</button>
+        <div class="label">TOPIC ${String(idx+1).padStart(2,'0')} / ${TOPICS.length.toString().padStart(2,'0')}</div>
+      </div>
+      <h2 class="topic-title"><span class="tnum">0${idx+1}</span>${escapeHtml(topic.title)}</h2>
+      ${topHtml}
+      <div class="progress-track">${progressHtml}</div>
+      <div class="question-block">
+        <div class="question-meta">
+          <span class="qm-num">Q${state.currentQIdx+1}</span>
+          ${q.cross ? '<span class="tag cross">跨科結合</span>' : '<span class="tag">純生物</span>'}
+        </div>
+        <div class="question-stem">${escapeHtml(q.stem)}</div>
+        <div class="options">${optsHtml}</div>
+        ${explainHtml}
+        <div class="q-footer">
+          <span class="q-status ${answered ? (myAns === q.ans ? 'right' : 'wrong') : ''}">
+            ${answered ? (myAns === q.ans ? '✓ 答對' : '✗ 看一下解析') : '請點選一個答案'}
+          </span>
+          ${btnHtml}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderFinish(topicId) {
+  const topic = TOPICS.find(t => t.id === topicId);
+  const r = state.results[topicId];
+  const total = topic.questions.length;
+  let correct = 0;
+  topic.questions.forEach(q => {
+    if (r.answers[q.id] === q.ans) correct++;
+  });
+  const pct = Math.round(correct / total * 100);
+
+  let emoji, title, msg;
+  if (pct === 100) {
+    emoji = "🌟"; title = "完美！全部答對";
+    msg = "對這個主題的觀念已經很扎實了。可以繼續挑戰下一個情境，把所有閱讀情境都拿下！";
+  } else if (pct >= 80) {
+    emoji = "🎯"; title = "表現優秀";
+    msg = "整體掌握度很好，建議再回頭看一下答錯的那幾題與解析，把細節補強。";
+  } else if (pct >= 60) {
+    emoji = "💪"; title = "有基礎，需加強";
+    msg = "一些核心觀念還沒完全建立。建議重新看一次情境引言與學習重點，再回頭重做一次。";
+  } else {
+    emoji = "📚"; title = "建議重讀情境";
+    msg = "這個情境的觀念還需要再消化一下。先把情境引言和學習重點仔細看過，再回來練習就會更順手。";
+  }
+
+  const wrongQs = topic.questions.filter(q => r.answers[q.id] !== q.ans);
+  let reviewHtml = '';
+  if (wrongQs.length > 0) {
+    reviewHtml = `
+      <div class="review-section">
+        <h3><span>📝</span>需要再複習的題目</h3>
+        ${wrongQs.map(q => `
+          <div class="review-item">
+            <div class="ri-label">第 ${topic.questions.indexOf(q)+1} 題 ${q.cross ? '· ★ 跨科' : ''}</div>
+            <div class="ri-stem">${escapeHtml(q.stem)}</div>
+            <div class="ri-answers">
+              你的答案：<span class="my">(${String.fromCharCode(65+r.answers[q.id])})</span> ・
+              正解：<span class="right">(${String.fromCharCode(65+q.ans)}) ${escapeHtml(q.opts[q.ans])}</span>
+            </div>
+            <div class="ri-ex">${escapeHtml(q.ex)}</div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  const nextTopic = TOPICS.find(t => !state.results[t.id] || !state.results[t.id].completed);
+  const idx = TOPICS.findIndex(t => t.id === topicId);
+
+  app.innerHTML = `
+    <div class="topic-page">
+      <div class="topic-header">
+        <button class="back-btn" onclick="backToCover()">← 返回</button>
+        <div class="label">FINISHED · 主題 ${String(idx+1).padStart(2,'0')}</div>
+      </div>
+      <h2 class="topic-title"><span class="tnum">0${idx+1}</span>${escapeHtml(topic.title)}</h2>
+
+      <div class="finish-card">
+        <div class="fc-emoji">${emoji}</div>
+        <div class="fc-title">${title}</div>
+        <div class="fc-score">${correct}<span class="total"> / ${total}</span></div>
+        <div style="font-family:var(--font-mono);font-size:12px;color:var(--c-text-light);letter-spacing:0.1em;">SCORE · ${pct}%</div>
+        <div class="fc-msg">${msg}</div>
+      </div>
+
+      ${reviewHtml}
+
+      <div class="finish-actions" style="margin-top:24px;">
+        <button class="btn-secondary" onclick="retryTopic('${topicId}')">重做本主題</button>
+        ${nextTopic && nextTopic.id !== topicId ? `<button class="btn-secondary" onclick="enterTopic('${nextTopic.id}')">繼續下一個 →</button>` : ''}
+        <button class="btn-secondary" onclick="backToCover()">返回首頁</button>
+      </div>
+    </div>
+  `;
+}
+
+/* ===================== 互動 ===================== */
+async function selectOption(idx) {
+  const topic = TOPICS.find(t => t.id === state.currentTopic);
+  const q = topic.questions[state.currentQIdx];
+  if (state.showingExplanation) return;
+
+  state.currentAnswers[q.id] = idx;
+
+  if (!state.results[state.currentTopic]) {
+    state.results[state.currentTopic] = { answers: {}, completed: false };
+  }
+  state.results[state.currentTopic].answers = { ...state.currentAnswers };
+  await saveState();
+
+  state.showingExplanation = true;
+  renderTopic();
+
+  setTimeout(() => {
+    const exEl = document.querySelector('.explain');
+    if (exEl) exEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, 100);
+}
+
+function nextQuestion() {
+  state.currentQIdx++;
+  state.showingExplanation = false;
+  state.sceneCollapsed = false;
+  renderTopic();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+async function finishTopic() {
+  state.results[state.currentTopic].completed = true;
+  state.results[state.currentTopic].completedAt = new Date().toISOString();
+  await saveState();
+  renderFinish(state.currentTopic);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleScene() {
+  state.sceneCollapsed = !state.sceneCollapsed;
+  document.querySelector('.rs-toggle').classList.toggle('open');
+  document.querySelector('.rs-content').classList.toggle('open');
+}
+
+function backToCover() {
+  state.currentTopic = null;
+  state.currentQIdx = 0;
+  state.currentAnswers = {};
+  state.showingExplanation = false;
+  renderCover();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+async function retryTopic(topicId) {
+  if (!confirm('重做會清除這個主題的作答紀錄，確定嗎？')) return;
+  delete state.results[topicId];
+  await saveState();
+  enterTopic(topicId);
+}
+
+async function resetAll() {
+  if (!confirm('確定要清除所有主題的作答紀錄嗎？')) return;
+  state.results = {};
+  await saveState();
+  renderCover();
+}
+
+(async function init() {
+  await loadState();
+  renderCover();
+})();
+</script>
+</body>
+</html>
